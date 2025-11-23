@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Beautiful! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #4a00e0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Simplified Background Animations for Mobile */
+        
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .floating-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatParticle 12s infinite linear;
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
+        /* Floating Hearts Background - Reduced */
+        
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 107, 107, 0.4);
+            font-size: 16px;
+            animation: heartFloat 10s infinite ease-in-out;
+        }
+        
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+                transform: translateY(80vh) scale(1);
+            }
+            50% {
+                transform: translateY(50vh) scale(1.1);
+            }
+            80% {
+                opacity: 0.6;
+                transform: translateY(20vh) scale(1);
+            }
+            100% {
+                transform: translateY(-10vh) scale(0);
+                opacity: 0;
+            }
+        }
+        /* Simplified Sparkles */
+        
+        .sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, #fff, transparent);
+            border-radius: 50%;
+            animation: sparkleAnim 2s infinite ease-in-out;
+        }
+        
+        @keyframes sparkleAnim {
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        /* Reduced Stars for Mobile */
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkleMove 6s infinite;
+        }
+        
+        @keyframes twinkleMove {
+            0%,
+            100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        /* Music Controls */
+        
+        .music-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .music-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(118, 75, 162, 0.5);
+        }
+        
+        .music-info {
+            color: white;
+            font-size: 12px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .volume-slider {
+            width: 60px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            outline: none;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        
+        .volume-slider:hover {
+            opacity: 1;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            padding-top: 80px;
+            /* Space for music controls */
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .title {
+            font-size: 2.2rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4d9de0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowGlow 3s ease-in-out infinite;
+            line-height: 1.2;
+        }
+        
+        @keyframes rainbowGlow {
+            0%,
+            100% {
+                filter: hue-rotate(0deg) brightness(1);
+            }
+            50% {
+                filter: hue-rotate(180deg) brightness(1.1);
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: #fff;
+            opacity: 0.9;
+            text-shadow: 0 0 15px rgba(118, 75, 162, 0.8);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        /* Mobile-Optimized Photo Gallery */
+        
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        .photo-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .photo-container:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(118, 75, 162, 0.5);
+        }
+        /* Featured photos span full width */
+        
+        .photo-container:nth-child(1),
+        .photo-container:nth-child(4) {
+            grid-column: span 2;
+        }
+        
+        .photo {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            filter: brightness(0.95);
+        }
+        /* Featured photos taller */
+        
+        .photo-container:nth-child(1) .photo,
+        .photo-container:nth-child(4) .photo {
+            height: 220px;
+        }
+        
+        .photo-container:hover .photo {
+            transform: scale(1.1);
+            filter: brightness(1.05);
+        }
+        
+        .photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .photo-container:hover .photo-overlay {
+            opacity: 1;
+        }
+        /* Mobile-Optimized Wishes Section */
+        
+        .wishes-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(118, 75, 162, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInRight 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wishes-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            animation: shimmerWish 3s infinite;
+        }
+        
+        @keyframes shimmerWish {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+        
+        .wishes-title {
+            font-size: 1.8rem;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .wish-display {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .wish-text {
+            font-size: 1.1rem;
+            color: #fff;
+            text-align: center;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(118, 75, 162, 0.4);
+            position: relative;
+            width: 200px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(118, 75, 162, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #4a00e0, #667eea);
+            box-shadow: 0 6px 15px rgba(74, 0, 224, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 10px 20px rgba(74, 0, 224, 0.6);
+        }
+        /* Mobile-Optimized Floating Hearts */
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 20px;
+            animation: floatUpHeart 4s ease-in-out infinite;
+            opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 107, 0.6));
+        }
+        
+        @keyframes floatUpHeart {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) scale(0);
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(80vh) scale(1);
+            }
+            80% {
+                opacity: 1;
+                transform: translateY(20vh) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) scale(0);
+            }
+        }
+        
+        .celebration-mode {
+            animation: celebrationPulse 0.5s ease-in-out;
+        }
+        
+        @keyframes celebrationPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 15px 35px rgba(118, 75, 162, 0.5);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        /* Galaxy A06 Specific Optimizations */
+        
+        @media (max-width: 400px) {
+            .title {
+                font-size: 1.9rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+            .photo {
+                height: 150px;
+            }
+            .photo-container:nth-child(1) .photo,
+            .photo-container:nth-child(4) .photo {
+                height: 180px;
+            }
+            .wish-text {
+                font-size: 1rem;
+            }
+            .wishes-title {
+                font-size: 1.6rem;
+            }
+            .container {
+                padding: 12px;
+                padding-top: 80px;
+            }
+            .photo-gallery {
+                gap: 8px;
+            }
+            .music-controls {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+            }
+            .music-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            .volume-slider {
+                width: 50px;
+            }
+        }
+        /* Very small screens */
+        
+        @media (max-width: 360px) {
+            .title {
+                font-size: 1.7rem;
+            }
+            .photo {
+                height: 130px;
+            }
+            .photo-container:nth-child(1) .photo,
+            .photo-container:nth-child(4) .photo {
+                height: 160px;
+            }
+            .btn {
+                width: 180px;
+                font-size: 0.9rem;
+            }
+            .container {
+                padding-top: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-animation" id="background-animation"></div>
+    <div class="stars" id="stars"></div>
+    <div class="floating-hearts" id="floating-hearts"></div>
+
+    <!-- Audio player element -->
+    <audio id="birthdayAudio" loop>
+        <!-- IMPORTANT: Replace this with the path to your actual audio file -->
+        <source src="audio/1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Controls -->
+    <div class="music-controls">
+        <button class="music-btn" id="playPauseBtn" onclick="toggleMusic()">▶️</button>
+        <div class="volume-control">
+            <span style="color: white; font-size: 12px;">🔊</span>
+            <input type="range" min="0" max="100" value="70" class="volume-slider" id="volumeSlider" oninput="changeVolume()">
+        </div>
+        <div class="music-info" id="musicInfo">🎵 Wahi Bindu Watena...</div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Happy Birthday Baby Doll 🎉</h1>
+            <p class="subtitle">Celebrating the most amazing person in my life</p>
+        </header>
+
+        <main class="main-content">
+            <section class="photo-gallery">
+                <div class="photo-container">
+                    <img src="images/2.jpg" alt="Beautiful Memory 1" class="photo">
+                    <div class="photo-overlay">✨ Radiant Beauty ✨</div>
+                </div>
+                <div class="photo-container">
+                    <img src="images/13.jpg" alt="Beautiful Memory 2" class="photo">
+                    <div class="photo-overlay">💫 Sweet Moments 💫</div>
+                </div>
+                <div class="photo-container">
+                    <img src="images/10.jpg" alt="Beautiful Memory 3" class="photo">
+                    <div class="photo-overlay">🌟 Precious Times 🌟</div>
+                </div>
+                <div class="photo-container">
+                    <img src="images/9.jpg" alt="Beautiful Memory 4" class="photo">
+                    <div class="photo-overlay">💖 Forever Love 💖</div>
+                </div>
+                <div class="photo-container">
+                    <img src="images/11.jpg" alt="Beautiful Memory 5" class="photo">
+                    <div class="photo-overlay">🎈 Happy Soul 🎈</div>
+                </div>
+                <div class="photo-container">
+                    <img src="images/14.jpg" alt="Beautiful Memory 6" class="photo">
+                    <div class="photo-overlay">🌺 Lovely You 🌺</div>
+                </div>
+                <div class="photo-container">
+                    <img src="images/15.jpg" alt="Beautiful Memory 7" class="photo">
+                    <div class="photo-overlay">🦋 Graceful Beauty 🦋</div>
+                </div>
+                <div class="photo-container">
+                    <img src="images/8.jpg" alt="Beautiful Memory 8" class="photo">
+                    <div class="photo-overlay">🌙 Dreamy Eyes 🌙</div>
+                </div>
+            </section>
+
+            <section class="wishes-section">
+                <h2 class="wishes-title">Birthday Wishes 💕</h2>
+                <div class="wish-display">
+                    <p class="wish-text" id="current-wish">Click below to see a special birthday wish just for you! 🎂</p>
+                </div>
+                <div class="controls">
+
+                    <button class="btn btn-secondary" onclick="celebrateMode()">Celebrate! 🎉</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const wishes = [
+            "🌟 On your special day, I want you to know that you light up my world like nobody else. Your smile is my sunshine, and your happiness is my greatest joy. Happy Birthday, beautiful! 💖",
+            "🎂 Another year around the sun, and you just keep getting more amazing! Your kindness, your laughter, and your beautiful soul make every day brighter. I'm so lucky to have you in my life! 🌺",
+            "✨ Happy Birthday to the most incredible woman I know! You're not just beautiful on the outside, but your heart is pure gold. May this year bring you all the happiness you deserve! 💕",
+            "🎈 Every moment with you feels like a celebration, but today is extra special because it's YOUR day! You deserve all the love, joy, and wonderful surprises life has to offer. Happy Birthday, sweetheart! 🎉",
+            "🌹 On this beautiful day, I celebrate not just your birthday, but the amazing person you are. Your strength, your grace, and your loving heart inspire me every single day. Here's to another year of adventures together! 💫",
+            "🎊 Happy Birthday to my favorite person in the whole world! You make ordinary moments extraordinary just by being you. I hope your special day is filled with as much joy as you bring to my life! 🦋",
+            "🌻 Today we celebrate the day an angel was born! Your compassion, your wisdom, and your incredible spirit make the world a better place. I'm grateful for every moment we share together! 💝",
+            "🎁 Another year of your beautiful existence, and I couldn't be happier! You're my best friend, my partner in crime, and my greatest love. May this birthday be the beginning of your most amazing year yet! 🌈",
+            "💐 Happy Birthday, gorgeous! Your laughter is my favorite sound, your smile is my favorite sight, and your love is my favorite feeling. Here's to celebrating you today and always! ✨",
+            "🎪 It's your special day, and I want to shower you with all the love and appreciation you deserve! You're talented, beautiful, intelligent, and absolutely wonderful in every way. Happy Birthday, my love! 🎭",
+            "🌸 On your birthday, I'm reminded of how blessed I am to know someone as amazing as you. Your positivity is contagious, and your love makes everything better. Wishing you the happiest of birthdays! 💖",
+            "🎨 Happy Birthday to the masterpiece that is you! Every day with you is like discovering a new color in the rainbow. Thank you for painting my world with so much beauty and love! 🌟",
+            "🎵 Today, the universe celebrates the day you graced it with your presence! Your birthday is a reminder of how much joy, love, and wonder you bring to everyone around you. Have the most magical day! 🎶",
+            "🦄 Happy Birthday to someone who makes fairy tales seem real! Your dreams are valid, your goals are achievable, and your happiness is my priority. May this year bring you everything your heart desires! 💫",
+            "🍰 Another candle on the cake means another year of your incredible journey! You've grown so much, achieved so much, and loved so much. I can't wait to see what amazing things this new year brings you! 🌟"
+        ];
+
+        let currentWishIndex = -1;
+
+        // --- Music Functions ---
+        const audio = document.getElementById('birthdayAudio');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const musicInfo = document.getElementById('musicInfo');
+        const volumeSlider = document.getElementById('volumeSlider');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playPauseBtn.innerHTML = '⏸️';
+                    musicInfo.textContent = '🎵 Playing...';
+                }).catch(error => {
+                    // Autoplay was prevented.
+                    console.log("Autoplay prevented by browser. User needs to click play.");
+                });
+            } else {
+                audio.pause();
+                playPauseBtn.innerHTML = '▶️';
+                musicInfo.textContent = '🎵 Wahi Bindu Watena...';
+            }
+        }
+
+        function changeVolume() {
+            audio.volume = volumeSlider.value / 100;
+        }
+
+        // Set initial volume
+        changeVolume();
+
+        // --- End of Music Functions ---
+
+
+        function generateRandomWish() {
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * wishes.length);
+            } while (newIndex === currentWishIndex && wishes.length > 1);
+
+            currentWishIndex = newIndex;
+
+            const wishText = document.getElementById('current-wish');
+            wishText.style.opacity = '0';
+            wishText.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                wishText.textContent = wishes[currentWishIndex];
+                wishText.style.opacity = '1';
+                wishText.style.transform = 'translateY(0)';
+            }, 200);
+
+            // Add celebration effect
+            document.querySelector('.wish-display').classList.add('celebration-mode');
+            setTimeout(() => {
+                document.querySelector('.wish-display').classList.remove('celebration-mode');
+            }, 500);
+        }
+
+        function celebrateMode() {
+            // Create fewer floating hearts for mobile performance
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createFloatingHeart(), i * 120);
+            }
+
+            // Create fewer sparkles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createSparkle(), i * 80);
+            }
+
+            // Add screen celebration effect
+            document.body.style.animation = 'celebrationPulse 0.5s ease-in-out';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 500);
+
+            // Generate a random wish
+            generateRandomWish();
+
+            // Play music if it is not already playing
+            if (audio.paused) {
+                toggleMusic();
+            }
+        }
+
+        function createFloatingHeart() {
+            const heartsContainer = document.getElementById('floating-hearts');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            const heartSymbols = ['💖', '💕', '💗', '💝', '❤️'];
+            heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 1 + 's';
+            heart.style.fontSize = (16 + Math.random() * 8) + 'px';
+            heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                if (heartsContainer.contains(heart)) {
+                    heartsContainer.removeChild(heart);
+                }
+            }, 4500);
+        }
+
+        function createSparkle() {
+            const bgAnimation = document.getElementById('background-animation');
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 1 + 's';
+
+            bgAnimation.appendChild(sparkle);
+
+            setTimeout(() => {
+                if (bgAnimation.contains(sparkle)) {
+                    bgAnimation.removeChild(sparkle);
+                }
+            }, 2000);
+        }
+
+        function createBackgroundParticle(type) {
+            const bgAnimation = document.getElementById('background-animation');
+            const particle = document.createElement('div');
+
+            if (type === 'heart') {
+                particle.className = 'floating-particle bg-heart';
+                const heartSymbols = ['💖', '💕', '💗', '💝', '❤️'];
+                particle.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                particle.style.fontSize = (12 + Math.random() * 6) + 'px';
+            }
+
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+
+            bgAnimation.appendChild(particle);
+
+            setTimeout(() => {
+                if (bgAnimation.contains(particle)) {
+                    bgAnimation.removeChild(particle);
+                }
+            }, 12000);
+        }
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            // Reduced stars for mobile performance
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 6 + 's';
+                star.style.animationDuration = (4 + Math.random() * 3) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Initialize - Mobile Optimized
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+
+            // Add transition effects to wish text
+            const wishText = document.getElementById('current-wish');
+            wishText.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+
+            // Auto-generate first wish after a delay
+            setTimeout(() => {
+                generateRandomWish();
+            }, 1500);
+
+            // Auto-start music after a brief delay (3 seconds)
+            // Note: Modern browsers may block autoplay until the user interacts with the page (e.g., clicks a button).
+            setTimeout(() => {
+                toggleMusic();
+            }, 3000);
+
+            // Reduced background animations for mobile performance
+            setInterval(() => {
+                if (Math.random() < 0.5) { // 50% chance for hearts
+                    createBackgroundParticle('heart');
+                }
+            }, 3000);
+
+            // Random celebration hearts - less frequent
+            setInterval(() => {
+                if (Math.random() < 0.3) { // 30% chance every 4 seconds
+                    createFloatingHeart();
+                }
+            }, 4000);
+
+            // Random sparkles - less frequent
+            setInterval(() => {
+                if (Math.random() < 0.2) { // 20% chance every 5 seconds
+                    for (let i = 0; i < 3; i++) {
+                        setTimeout(() => createSparkle(), i * 150);
+                    }
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+
+</html>
